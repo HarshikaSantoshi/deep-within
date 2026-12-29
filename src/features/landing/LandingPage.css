@@ -1,0 +1,69 @@
+.arrival{min-height:100svh;background:radial-gradient(ellipse at 27% 61%,#23317499,transparent 53%),radial-gradient(ellipse at 84% 62%,#10445780,transparent 42%),#060c1d;color:#f1f3ff;--color-focus:#83ffee;--color-bg:#060c1d;overflow:hidden}
+.arrival header,.arrival main{max-width:1500px;margin:auto;padding:0 4vw}
+.arrival header,.arrival nav,.arrival header>a,.enter,.flight-controls,.flight-controls div{display:flex;align-items:center;justify-content:center;gap:1.6rem;flex-wrap:wrap}
+.arrival header{justify-content:space-between;padding-block:1.3rem}
+.arrival header>a{font:500 1.35rem var(--font-display);gap:.6rem}
+.arrival a{text-decoration:none}
+.arrival a:hover{text-decoration:underline}
+.arrival nav,.enter{font-size:.9rem}
+.arrival main{text-align:center;padding-bottom:2rem}
+.arrival .overture{color:#75e9dc;font:500 .75rem var(--font-mono);letter-spacing:.18em;text-transform:uppercase;margin:clamp(2rem,6vh,6rem) auto 1rem}
+.arrival h1{font:400 clamp(3rem,7.1vw,7rem)/1.08 var(--font-display);letter-spacing:-.055em;text-wrap:balance}
+.arrival em{font-weight:340;color:#b5bcff}
+.arrival h1+p{max-width:60ch;margin:1.15rem auto;color:#c1cee6;text-wrap:balance;font-size:clamp(1rem,1.35vw,1.2rem)}
+.enter{margin:1.4rem auto 2.3rem}
+@media(min-width:1121px){
+  .arrival .overture{margin:clamp(1.75rem,5vh,5rem) auto .8rem}
+  .arrival h1{font-size:clamp(2.46rem,5.82vw,5.74rem);text-wrap:nowrap}
+  .arrival h1+p{margin:1rem auto}
+  .enter{margin:1.2rem auto 1.9rem}
+}
+.enter a:first-child{background:#94f6e6;color:#051b29;padding:.8rem 1.45rem;border-radius:2rem;font-weight:600}
+.journey{position:relative;font: .8rem/1.6 var(--font-mono);color:#c0d1ee}
+.flight-controls{border-block:1px solid #b6dbff35;justify-content:space-between;padding:.55rem 0;gap:.4rem}
+.flight-controls div{gap:.2rem}
+.flight-controls button,.journey [role=alert] button{padding:.5rem;border-radius:.45rem;min-width:2.25rem}
+.flight-controls button:hover,.flight-controls button[aria-pressed=true],.journey [role=alert] button{background:#b6cbff30;color:#99fff0}
+.flight{display:grid;position:relative;grid-template-columns:1.2fr 1.2fr 1.2fr 1fr .7fr .7fr 1fr;padding:1rem 0;background:radial-gradient(#a1bfff2e .7px,transparent 1px) 0 0/18px 18px}
+.flight svg{position:absolute;top:1rem;width:100%;height:245px;fill:none;stroke:#9fbaff;stroke-width:.65;stroke-opacity:.24;pointer-events:none}
+.spark{stroke:#94fffa;stroke-dasharray:12 1500;stroke-opacity:.85;stroke-width:1.5;animation:stream 5s linear infinite}
+@keyframes stream{to{stroke-dashoffset:-1512}}
+.flight>div{position:relative}
+.flight button{height:245px;display:flex;width:100%;align-items:center;justify-content:center;transition:filter .4s}
+.flight button[aria-pressed=true],.flight button:hover{filter:drop-shadow(0 0 15px #50dcd980)}
+.flight .planes{animation:emerge .8s ease-out}
+@keyframes emerge{from{opacity:0;transform:translateX(-32px)}}
+.still *{animation-play-state:paused}
+.still .planes{animation:none}
+.flight h2{font:500 1rem var(--font-sans);color:white}
+.flight [aria-pressed=true]+h2,.flight-note strong,.best{color:#85ffea}
+.flight [aria-pressed=true]+h2{text-decoration:underline;text-underline-offset:4px}
+.flight-note{font:1rem/1.6 var(--font-sans);margin:1rem auto .5rem}
+.journey small{font-size:.72rem;color:#afbed8}
+.probabilities{width:90%;background:#06132ccc;padding:.25rem .6rem;border-left:1px solid #91f3f1}
+.probabilities span{display:flex;gap:.5rem;align-items:center}
+.probabilities i{height:.5rem;background:currentColor;box-shadow:0 0 14px currentColor}
+.loading-flight{padding:7rem 0}
+.dw-route-fallback{min-height:70vh;display:grid;place-items:center}
+@media(max-width:1120px){
+.flight .planes{scale:.77}
+.flight button{width:100%}
+.flight>div{min-width:0}
+.flight h2{font-size:.87rem}
+}
+@media(max-width:850px){
+.arrival header,.flight-controls{justify-content:center}
+.arrival header,.arrival nav,.enter{gap:.8rem}
+.arrival nav{font-size:.8rem}
+.flight-controls div{order:3;width:100%;gap:0}
+.flight-controls div button{min-width:0;flex:1;padding:.7rem 0}
+.flight{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#7bc9e4 #151f43}
+.flight>div{min-width:150px;scroll-snap-align:center}
+.flight svg{min-width:1050px}
+.flight button,.flight svg{height:205px}
+.flight-note{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.flight *{animation:none!important}}
+
+.swipe{display:none}
+@media(max-width:850px){.swipe{display:block;text-align:right;padding-top:.5rem}}

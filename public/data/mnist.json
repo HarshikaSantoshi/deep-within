@@ -1,0 +1,39 @@
+{
+  "id": "mnist",
+  "version": "1",
+  "title": "MNIST digits",
+  "description": "Shuffled training pool split into training and validation, independent official test pool.",
+  "source": {
+    "name": "MNIST",
+    "url": "https://storage.googleapis.com/cvdf-datasets/mnist/",
+    "citation": "Yann LeCun, Corinna Cortes and Christopher J.C. Burges. The MNIST database of handwritten digits."
+  },
+  "license": "Derived from NIST data. See the original MNIST distribution for terms.",
+  "imageShape": [
+    28,
+    28,
+    1
+  ],
+  "numClasses": 10,
+  "counts": {
+    "train": 5000,
+    "val": 1000,
+    "test": 1000
+  },
+  "splitSeed": 4217,
+  "createdAt": "2026-12-27T11:18:59.322Z",
+  "files": [
+    {
+      "role": "images",
+      "path": "mnist.bin",
+      "bytes": 1144256,
+      "sha256": "1f710a7b768b8b04e236b009b975c211610ddd21410721a2e6518096a7179fa2"
+    },
+    {
+      "role": "labels",
+      "path": "labels.json",
+      "bytes": 14001,
+      "sha256": "c7f841d23bf4721876e3076f3f8197ef0664493c1f2cd300f3e9fff396d22617"
+    }
+  ]
+}

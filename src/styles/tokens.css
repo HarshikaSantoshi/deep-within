@@ -1,0 +1,299 @@
+/*
+ * Deep Within — design tokens
+ * ------------------------------------------------------------------
+ * Light: warm ivory, graphite, indigo and teal.
+ * Dark:  deep midnight, luminous feature maps, restrained accents.
+ *
+ * Theme selection is driven by `data-theme` on <html> (set before paint
+ * by the inline boot script in index.html). The canvas/visualization
+ * mirrors of the palettes live in src/design/tokens.ts — keep in sync.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Raw palette · light ---------- */
+  --dw-ivory-0: #fcfaf5;
+  --dw-ivory-50: #f8f4eb;
+  --dw-ivory-100: #f2ecdf;
+  --dw-ivory-200: #e9e0ce;
+  --dw-ivory-300: #dbcbb1;
+
+  --dw-graphite-900: #171a1f;
+  --dw-graphite-800: #22262d;
+  --dw-graphite-700: #2f343c;
+  --dw-graphite-600: #444b55;
+  --dw-graphite-500: #5b626d;
+  --dw-graphite-400: #7b838f;
+  --dw-graphite-300: #a4abb5;
+
+  --dw-indigo-700: #262f8c;
+  --dw-indigo-600: #3442b8;
+  --dw-indigo-500: #4654d6;
+  --dw-indigo-400: #7b87ea;
+  --dw-indigo-100: #e2e5fb;
+
+  --dw-teal-700: #0a6a6b;
+  --dw-teal-600: #0e8585;
+  --dw-teal-500: #14a3a0;
+  --dw-teal-400: #4cc7c2;
+  --dw-teal-100: #d8f2f0;
+
+  --dw-amber-600: #9c6410;
+  --dw-amber-100: #f6e7c9;
+  --dw-red-600: #b3261e;
+  --dw-red-100: #f9dedc;
+  --dw-green-600: #2f7d4f;
+  --dw-green-100: #ddf1e4;
+
+  /* ---------- Semantic colors · light ---------- */
+  --color-bg: var(--dw-ivory-50);
+  --color-bg-deep: var(--dw-ivory-100);
+  --color-surface: #fdfbf6;
+  --color-surface-raised: #fffefa;
+  --color-surface-sunken: var(--dw-ivory-100);
+  --color-surface-overlay: rgba(253, 251, 246, 0.86);
+
+  --color-border: rgba(23, 26, 31, 0.11);
+  --color-border-strong: rgba(23, 26, 31, 0.22);
+  --color-grid-line: rgba(23, 26, 31, 0.055);
+
+  --color-text: var(--dw-graphite-900);
+  --color-text-secondary: var(--dw-graphite-500);
+  --color-text-muted: var(--dw-graphite-400);
+  --color-text-inverse: var(--dw-ivory-0);
+
+  --color-accent: var(--dw-indigo-600);
+  --color-accent-hover: var(--dw-indigo-700);
+  --color-accent-text: var(--dw-indigo-700);
+  --color-accent-soft: var(--dw-indigo-100);
+  --color-accent-contrast: #ffffff;
+
+  --color-signal: var(--dw-teal-600);
+  --color-signal-hover: var(--dw-teal-700);
+  --color-signal-text: var(--dw-teal-700);
+  --color-signal-soft: var(--dw-teal-100);
+  --color-signal-contrast: #ffffff;
+
+  --color-success: var(--dw-green-600);
+  --color-success-soft: var(--dw-green-100);
+  --color-warning: var(--dw-amber-600);
+  --color-warning-soft: var(--dw-amber-100);
+  --color-danger: var(--dw-red-600);
+  --color-danger-soft: var(--dw-red-100);
+
+  --color-focus: var(--dw-indigo-500);
+  --color-selection: rgba(70, 84, 214, 0.22);
+
+  /* ---------- Visualization · light ---------- */
+  --viz-channel-r: #d9574a;
+  --viz-channel-g: #2f9463;
+  --viz-channel-b: #4654d6;
+  --viz-channel-gray: #444b55;
+  --viz-feature-ramp: linear-gradient(
+    90deg,
+    #f6f1e6 0%,
+    #c3caf2 34%,
+    #5b68dc 70%,
+    #232b7c 100%
+  );
+  --viz-weight-ramp: linear-gradient(
+    90deg,
+    #3442b8 0%,
+    #e2e5fb 26%,
+    #f6f1e6 50%,
+    #d8f2f0 74%,
+    #0e8585 100%
+  );
+  --viz-grid: rgba(23, 26, 31, 0.07);
+  --viz-axis: rgba(23, 26, 31, 0.28);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo,
+    monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: clamp(2.5rem, 4.6vw, 4rem);
+  --text-5xl: clamp(3.25rem, 7.5vw, 6.75rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.24;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.01em;
+  --tracking-wide: 0.09em;
+  --tracking-widest: 0.16em;
+
+  /* ---------- Space & shape ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* ---------- Elevation · light ---------- */
+  --shadow-xs: 0 1px 2px rgba(23, 26, 31, 0.06);
+  --shadow-sm: 0 1px 2px rgba(23, 26, 31, 0.06), 0 3px 10px -2px rgba(23, 26, 31, 0.07);
+  --shadow-md: 0 2px 4px rgba(23, 26, 31, 0.05), 0 14px 32px -10px rgba(23, 26, 31, 0.16);
+  --shadow-lg: 0 28px 64px -24px rgba(23, 26, 31, 0.3);
+  --shadow-glow: 0 0 0 1px rgba(70, 84, 214, 0.16), 0 10px 32px -10px rgba(70, 84, 214, 0.35);
+
+  /* ---------- Layout ---------- */
+  --topbar-height: 3.5rem;
+  --rail-width: 17.5rem;
+  --inspector-width: 22rem;
+  --content-max: 88rem;
+  --prose-max: 68ch;
+
+  /* ---------- Motion ---------- */
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 380ms;
+  --duration-cinematic: 720ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- Layers ---------- */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* ---------- Raw palette · dark ---------- */
+  --dw-midnight-950: #050814;
+  --dw-midnight-900: #090e1e;
+  --dw-midnight-800: #0e1529;
+  --dw-midnight-700: #141d38;
+  --dw-midnight-600: #1c294d;
+  --dw-midnight-500: #2a3a6b;
+
+  --dw-lumen-indigo-400: #a3aeff;
+  --dw-lumen-indigo-500: #8190ff;
+  --dw-lumen-indigo-600: #5f6ff0;
+  --dw-lumen-teal-300: #9cf4ea;
+  --dw-lumen-teal-400: #3fe0d0;
+  --dw-lumen-teal-500: #22c4b5;
+
+  --dw-night-text: #e9edf9;
+  --dw-night-text-2: #a8b2cb;
+  --dw-night-text-3: #727e9d;
+
+  --dw-night-amber: #f0b45c;
+  --dw-night-red: #ff7d73;
+  --dw-night-green: #5fd695;
+
+  /* ---------- Semantic colors · dark ---------- */
+  --color-bg: var(--dw-midnight-900);
+  --color-bg-deep: var(--dw-midnight-950);
+  --color-surface: var(--dw-midnight-800);
+  --color-surface-raised: var(--dw-midnight-700);
+  --color-surface-sunken: #070c1a;
+  --color-surface-overlay: rgba(9, 14, 30, 0.82);
+
+  --color-border: rgba(160, 180, 255, 0.13);
+  --color-border-strong: rgba(160, 180, 255, 0.28);
+  --color-grid-line: rgba(160, 180, 255, 0.06);
+
+  --color-text: var(--dw-night-text);
+  --color-text-secondary: var(--dw-night-text-2);
+  --color-text-muted: var(--dw-night-text-3);
+  --color-text-inverse: var(--dw-midnight-950);
+
+  --color-accent: var(--dw-lumen-indigo-500);
+  --color-accent-hover: var(--dw-lumen-indigo-400);
+  --color-accent-text: var(--dw-lumen-indigo-400);
+  --color-accent-soft: rgba(129, 144, 255, 0.14);
+  --color-accent-contrast: #070b18;
+
+  --color-signal: var(--dw-lumen-teal-400);
+  --color-signal-hover: var(--dw-lumen-teal-300);
+  --color-signal-text: var(--dw-lumen-teal-300);
+  --color-signal-soft: rgba(63, 224, 208, 0.13);
+  --color-signal-contrast: #04110f;
+
+  --color-success: var(--dw-night-green);
+  --color-success-soft: rgba(95, 214, 149, 0.13);
+  --color-warning: var(--dw-night-amber);
+  --color-warning-soft: rgba(240, 180, 92, 0.14);
+  --color-danger: var(--dw-night-red);
+  --color-danger-soft: rgba(255, 125, 115, 0.13);
+
+  --color-focus: var(--dw-lumen-teal-400);
+  --color-selection: rgba(63, 224, 208, 0.26);
+
+  /* ---------- Visualization · dark ---------- */
+  --viz-channel-r: #ff8178;
+  --viz-channel-g: #5fd695;
+  --viz-channel-b: #8190ff;
+  --viz-channel-gray: #a8b2cb;
+  --viz-feature-ramp: linear-gradient(
+    90deg,
+    #070b18 0%,
+    #1f2c68 30%,
+    #5668e8 64%,
+    #57e6d8 100%
+  );
+  --viz-weight-ramp: linear-gradient(
+    90deg,
+    #8190ff 0%,
+    #2a3a6b 28%,
+    #0e1529 50%,
+    #1b4f55 74%,
+    #3fe0d0 100%
+  );
+  --viz-grid: rgba(160, 180, 255, 0.07);
+  --viz-axis: rgba(160, 180, 255, 0.3);
+
+  /* ---------- Elevation · dark ---------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 12px -2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 32px 72px -24px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 0 0 1px rgba(129, 144, 255, 0.28), 0 0 36px -8px rgba(63, 224, 208, 0.32);
+}

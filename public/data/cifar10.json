@@ -1,0 +1,39 @@
+{
+  "id": "cifar10",
+  "title": "CIFAR-10",
+  "version": "1",
+  "description": "Balanced subset in official source order. Official test pool kept separate.",
+  "source": {
+    "name": "CIFAR-10",
+    "url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+    "citation": "Krizhevsky, Nair and Hinton, CIFAR-10."
+  },
+  "license": "See original distribution for terms.",
+  "imageShape": [
+    32,
+    32,
+    3
+  ],
+  "numClasses": 10,
+  "counts": {
+    "train": 2500,
+    "val": 500,
+    "test": 500
+  },
+  "splitSeed": 4217,
+  "createdAt": "2026-12-27T12:26:21.009Z",
+  "files": [
+    {
+      "path": "cifar10.bin",
+      "role": "images",
+      "bytes": 10113543,
+      "sha256": "0ae3adf1c1a29bbb11f35ec10d8febdeae547e2aeac0be455a131b887a3645f1"
+    },
+    {
+      "path": "cifar10.labels.json",
+      "role": "labels",
+      "bytes": 7001,
+      "sha256": "f18dfc00a6dddd5e62a2432171b51cd9c4ded465be042bc0221918f9ddd24cf7"
+    }
+  ]
+}

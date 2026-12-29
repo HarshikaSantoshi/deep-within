@@ -1,0 +1,176 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  font-optical-sizing: auto;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100%;
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  font-variant-ligatures: none;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-xs);
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Utility for content that is available to assistive tech only. */
+.dw-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tabular numerals for live readouts and metrics. */
+.dw-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root{--color-text-muted:#5a6070}
+:root[data-theme=dark]{--color-text-muted:#a1adc9}
+html{scroll-padding-block-start:calc(var(--topbar-height) + 1rem)}
+body :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.skip-link{position:fixed;left:1rem;top:-10rem;z-index:500;background:var(--color-surface);color:var(--color-text);padding:.7rem}
+.skip-link:focus{top:1rem}
+[role=alert]{overflow-wrap:anywhere}
+@media(max-width:760px){
+body .topbar{display:grid;grid-template-columns:1fr auto;gap:0;padding:.25rem .65rem}
+body .topbar-brand-text{display:inline}
+body .topbar-right{grid-row:1;grid-column:2}
+body .topbar-nav{grid-column:1/-1;flex-wrap:wrap;justify-content:space-between;overflow:visible;gap:0}
+body .topbar-tab{font-size:clamp(.72rem,3.1vw,.88rem);padding:.35rem .2rem;min-height:40px}
+html{--topbar-height:6rem}
+body :is(.btn,.icon-btn,.lab-tools .btn,.scope-layer-item,.palette-btn,summary,select,input:not([type=checkbox],[type=radio])){min-height:40px}
+body :is(.btn,.lab-tools .btn){white-space:normal;overflow-wrap:anywhere;max-width:100%}
+body :is(input:not([type=checkbox],[type=radio]),select,textarea){font-size:1rem}
+body :is(.implement,.lab-library,.lab-guide){overflow-wrap:anywhere}
+}
+@media(max-width:365px){body .topbar-nav{justify-content:center}body .topbar{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-delay:0s!important;animation-name:none!important;transition:none!important}}

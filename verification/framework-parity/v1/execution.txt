@@ -1,0 +1,65 @@
+PyTorch 2.2.1+cpu TensorFlow 2.16.1 Keras 3.0.4
+0_keras_model seeded 7.152557373046875e-07
+0_keras_model transferred 8.344650268554688e-07
+0_keras_training seeded 7.152557373046875e-07
+0_keras_training transferred 8.344650268554688e-07
+1 train {'loss': 2.643167018890381, 'accuracy': 0.08333333333333333} val {'loss': 2.618785202026367, 'accuracy': 0.078}
+test {'loss': 2.617144857406616, 'accuracy': 0.07}
+prediction 6 target 7 [0.11055518 0.138775   0.04456471 0.11479513 0.05569204 0.03477536
+ 0.24516933 0.09982768 0.03656786 0.11927775]
+0_pytorch_model seeded 3.5762786865234375e-07
+0_pytorch_model transferred 3.5762786865234375e-07
+0_pytorch_training seeded 3.5762786865234375e-07
+0_pytorch_training transferred 3.5762786865234375e-07
+1 train {'loss': 2.64316725730896, 'accuracy': 0.08333333333333333} val {'loss': 2.618804937362671, 'accuracy': 0.078}
+test {'loss': 2.6171551361083982, 'accuracy': 0.07}
+prediction 6 target 7 [0.1105611  0.13877144 0.04456383 0.11479361 0.05569208 0.0347739
+ 0.24516547 0.09982838 0.03656697 0.11928328]
+1_keras_model seeded 1.4901161193847656e-08
+1_keras_model transferred 2.9802322387695312e-08
+1_keras_training seeded 1.4901161193847656e-08
+1_keras_training transferred 2.9802322387695312e-08
+1 train {'loss': 3.1490566730499268, 'accuracy': 0.0} val {'loss': 2.53585559463501, 'accuracy': 0.084}
+test {'loss': 2.5265301971435545, 'accuracy': 0.089}
+prediction 4 target 7 [0.10266161 0.0286382  0.1953591  0.06285962 0.21665722 0.04162454
+ 0.03652067 0.05969043 0.12530626 0.13068232]
+1_pytorch_model seeded 1.4901161193847656e-08
+1_pytorch_model transferred 2.9802322387695312e-08
+1_pytorch_training seeded 1.4901161193847656e-08
+1_pytorch_training transferred 2.9802322387695312e-08
+1 train {'loss': 2.88519549369812, 'accuracy': 0.08333333333333333} val {'loss': 2.536433841705322, 'accuracy': 0.084}
+test {'loss': 2.527075168609619, 'accuracy': 0.089}
+prediction 4 target 7 [0.10421872 0.02838912 0.19401203 0.06260373 0.2177089  0.04145173
+ 0.03625873 0.05914935 0.12514485 0.13106288]
+2_keras_model seeded 2.9802322387695312e-08
+2_keras_model transferred 5.960464477539063e-08
+2_keras_training seeded 2.9802322387695312e-08
+2_keras_training transferred 5.960464477539063e-08
+1 train {'loss': 2.296431541442871, 'accuracy': 0.16666666666666666} val {'loss': 2.3118771324157716, 'accuracy': 0.109}
+test {'loss': 2.311803005218506, 'accuracy': 0.108}
+prediction 0 target 7 [0.13364634 0.11624932 0.08148966 0.10183001 0.0864089  0.09957845
+ 0.09855706 0.07830103 0.09664106 0.1072981 ]
+2_pytorch_model seeded 2.9802322387695312e-08
+2_pytorch_model transferred 2.9802322387695312e-08
+2_pytorch_training seeded 2.9802322387695312e-08
+2_pytorch_training transferred 2.9802322387695312e-08
+1 train {'loss': 2.2662925720214844, 'accuracy': 0.0} val {'loss': 2.3746083316802977, 'accuracy': 0.09}
+test {'loss': 2.3640118103027343, 'accuracy': 0.09}
+prediction 3 target 7 [0.10025662 0.07075785 0.03987845 0.1461789  0.10070707 0.11078744
+ 0.1206642  0.12349425 0.06760477 0.11967041]
+3_keras_model seeded 0.0
+3_keras_model transferred 0.0
+3_keras_training seeded 0.0
+3_keras_training transferred 0.0
+3_pytorch_model seeded 0.0
+3_pytorch_model transferred 0.0
+3_pytorch_training seeded 0.0
+3_pytorch_training transferred 0.0
+4_keras_model seeded 2.384185791015625e-07
+4_keras_model transferred 1.7881393432617188e-07
+4_keras_training seeded 2.384185791015625e-07
+4_keras_training transferred 1.7881393432617188e-07
+4_pytorch_model seeded 1.1920928955078125e-07
+4_pytorch_model transferred 2.384185791015625e-07
+4_pytorch_training seeded 1.1920928955078125e-07
+4_pytorch_training transferred 2.384185791015625e-07

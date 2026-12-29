@@ -1,0 +1,133 @@
+{
+  "kind": "deep-within.architecture",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-27T06:29:14.795Z",
+  "architecture": {
+    "schemaVersion": 1,
+    "id": "starter-cnn",
+    "name": "Starter CNN",
+    "description": "A compact convolutional classifier for exploring real feature maps.",
+    "seed": 42,
+    "layers": [
+      {
+        "id": "input",
+        "type": "input",
+        "name": "Input",
+        "config": {
+          "height": 32,
+          "width": 32,
+          "channels": 3
+        }
+      },
+      {
+        "id": "conv2d-1",
+        "type": "conv2d",
+        "name": "Conv2D 1",
+        "config": {
+          "filters": 8,
+          "kernelSize": [
+            3,
+            3
+          ],
+          "strides": [
+            1,
+            1
+          ],
+          "padding": "same",
+          "useBias": true,
+          "kernelInitializer": "heNormal",
+          "biasInitializer": "zeros"
+        }
+      },
+      {
+        "id": "relu-1",
+        "type": "relu",
+        "name": "ReLU 1",
+        "config": {}
+      },
+      {
+        "id": "maxPool2d-1",
+        "type": "maxPool2d",
+        "name": "Max Pool 2D 1",
+        "config": {
+          "poolSize": [
+            2,
+            2
+          ],
+          "strides": [
+            2,
+            2
+          ],
+          "padding": "valid"
+        }
+      },
+      {
+        "id": "conv2d-2",
+        "type": "conv2d",
+        "name": "Conv2D 2",
+        "config": {
+          "filters": 16,
+          "kernelSize": [
+            3,
+            3
+          ],
+          "strides": [
+            1,
+            1
+          ],
+          "padding": "same",
+          "useBias": true,
+          "kernelInitializer": "heNormal",
+          "biasInitializer": "zeros"
+        }
+      },
+      {
+        "id": "relu-2",
+        "type": "relu",
+        "name": "ReLU 2",
+        "config": {}
+      },
+      {
+        "id": "maxPool2d-2",
+        "type": "maxPool2d",
+        "name": "Max Pool 2D 2",
+        "config": {
+          "poolSize": [
+            2,
+            2
+          ],
+          "strides": [
+            2,
+            2
+          ],
+          "padding": "valid"
+        }
+      },
+      {
+        "id": "flatten-1",
+        "type": "flatten",
+        "name": "Flatten 1",
+        "config": {}
+      },
+      {
+        "id": "dense-1",
+        "type": "dense",
+        "name": "Dense 1",
+        "config": {
+          "units": 10,
+          "useBias": true,
+          "kernelInitializer": "glorotUniform",
+          "biasInitializer": "zeros"
+        }
+      },
+      {
+        "id": "softmax-1",
+        "type": "softmax",
+        "name": "Softmax 1",
+        "config": {}
+      }
+    ],
+    "createdAt": "2026-12-27T06:29:07.519Z",
+    "updatedAt": "2026-12-27T06:29:07.519Z"
+  }
+}

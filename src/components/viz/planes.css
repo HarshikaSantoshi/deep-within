@@ -1,0 +1,6 @@
+.planes{display:block;position:relative;flex:none;isolation:isolate}
+.planes>span{position:absolute;inset:0;background:#08152b;border:1px solid #78efe6;box-shadow:3px 1px 0 #235976,4px 1px 0 #88dbff,0 0 28px #5b8bff44;transition:translate .35s}
+.planes canvas{width:100%;height:100%;image-rendering:pixelated;opacity:.93}
+.planes>span:not(:last-child){opacity:.86}
+:is(button:hover,button:focus-visible,[aria-pressed=true]) .planes>span:last-child{translate:-10px 0}
+.planes>span:last-child:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#83e5ff26,transparent 60%);pointer-events:none}

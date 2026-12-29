@@ -1,0 +1,86 @@
+import { chromium } from 'playwright-core';
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+const browser = await chromium.launch({channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader']});
+try {
+  const page = await browser.newPage({ permissions: ['clipboard-write','clipboard-read'] });
+  page.on('console', msg => { if (/reload|error|warning/i.test(msg.text())) console.log(msg.text().slice(0,200)); });
+  page.setDefaultTimeout(60000);
+  const errors = [];
+  page.on('pageerror', e => { errors.push(e.message); console.error(e.message); });
+  const click = name => page.getByRole('button', {name, exact:true}).click();
+  const visit = name => page.getByRole('link', {name, exact:true}).click();
+  const download = async name => {
+    const [file] = await Promise.all([page.waitForEvent('download'), click(name)]);
+    return readFile(await file.path(), 'utf8');
+  };
+  const load = (kind, json) => page.getByLabel('Import ' + kind).setInputFiles({
+    name: kind + '.json', mimeType: 'application/json', buffer: Buffer.from(json),
+  });
+  const predict = async () => {
+    await page.getByRole('button', {name:/Try validation digit/}).click();
+    await page.locator('.exp-draw progress').first().waitFor();
+    return page.locator('.exp-draw progress').evaluateAll(items => items.map(i => i.value));
+  };
+  await page.goto((process.argv[2] ?? 'http://127.0.0.1:5188') + '/experiment?backend=cpu');
+  await page.getByLabel('Train samples').selectOption('0.2');
+  await page.getByLabel('Epochs').fill('3');
+  await page.getByLabel('Batch size').fill('8');
+  await click('Start training');
+  await visit('Implement');
+  await page.locator('main.implement').waitFor();
+  await visit('Experiment');
+  await page.locator('main.experiment').waitFor();
+  console.log(await page.locator('header .exp-tag').textContent());
+  await click('Resume');
+  await click('Stop');
+  await page.getByText(/· stopped/).waitFor();
+  const stopped = await predict();
+  await visit('Architect');
+  await page.waitForURL(/architect/);
+  await visit('Experiment');
+  await page.getByText(/· stopped/).waitFor();
+  const again = await predict();
+  assert.ok(again.every((v,i) => Math.abs(v-stopped[i]) < 1e-4));
+  console.log('Navigation pause, resume, stopped run and inference passed');
+  await click('Reset');
+  await page.getByLabel('Train samples').selectOption('0.01');
+  await page.getByLabel('Epochs').fill('1');
+  await page.getByLabel('Batch size').fill('32');
+  await click('Start training');
+  await page.getByText(/Held-out test/).waitFor({timeout:180000});
+  const results = await page.locator('.exp-chart, .exp-tag').allTextContents();
+  const expected = await predict();
+  await click('Send to Microscope');
+  await page.getByText(/matches engine/).first().waitFor();
+  await visit('Implement');
+  await page.getByText('4 trained',{exact:true}).waitFor();
+  await click('TensorFlow / Keras');
+  await click('Training script');
+  await click('Copy code');
+  const py = await download('Download .py');
+  assert.ok(py.includes('tf.GradientTape'));
+  assert.ok((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g,'\n') === py.replace(/\r\n/g,'\n'));
+  assert.ok(await page.locator('.hljs-keyword').count());
+  const arch = await download('Export architecture');
+  const weights = await download('Export weights');
+  assert.equal(JSON.parse(arch).kind,'deep-within.architecture');
+  assert.equal(JSON.parse(weights).kind,'deep-within.weights');
+  await load('architecture',arch);
+  await page.getByText('4 initialized',{exact:true}).waitFor();
+  await load('weights', JSON.stringify({...JSON.parse(weights), architectureFingerprint:'mismatch'}));
+  await page.getByRole('alert').waitFor();
+  await load('weights',weights);
+  await page.getByText('4 trained',{exact:true}).waitFor();
+  assert.deepEqual(JSON.parse(await download('Export weights')).parameters, JSON.parse(weights).parameters);
+  await page.setViewportSize({width:390, height:844});
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  await visit('Experiment');
+  await page.getByText(/Held-out test/).waitFor();
+  assert.deepEqual(await page.locator('.exp-chart, .exp-tag').allTextContents(),results);
+  assert.deepEqual(await predict(),expected);
+  assert.equal(await page.getByLabel('Epochs').inputValue(),'1');
+  assert.deepEqual(errors,[]);
+  console.log('Completed run, settings, predictions, transfer, code and JSON round trip passed');
+} finally { await browser.close(); }

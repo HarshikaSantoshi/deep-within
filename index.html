@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Deep Within — an interactive visual laboratory for deep learning and computer vision. Deep learning, made visible."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F1E6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070B18" media="(prefers-color-scheme: dark)" />
+    <title>Deep Within — Deep learning, made visible.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Deep Within — Deep learning, made visible" />
+    <meta property="og:description" content="Explore a CNN from pixels to predictions, train it in your browser and export working Python." />
+    <meta property="og:image" content="/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A handwritten eight passing through a trained CNN to ten class probabilities" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('deep-within.theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

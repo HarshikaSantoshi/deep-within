@@ -1,0 +1,95 @@
+.implement {
+  width: min(96%, 1510px);
+  margin: auto;
+  padding: clamp(1rem, 2.6vw, 2.3rem) 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.implement h1 { font: 500 clamp(1.8rem, 3.3vw, 3rem)/1.2 var(--font-display); margin: .28rem 0; }
+.implement h2 { font: 500 1.23rem var(--font-display); margin: 0; }
+.implement h3 { font-size: .9rem; margin: 0; }
+.implement p { color: var(--color-text-secondary); font-size: .82rem; margin: .55rem 0; line-height: 1.55; }
+.implement small, .implement strong { font: 500 .76rem var(--font-mono); color: var(--color-signal-text); }
+.impl-bar, .impl-tools, .impl-switch, .impl-axes { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.impl-bar { justify-content: space-between; }
+.impl-switch { padding: .22rem; gap: .1rem; border-radius: var(--radius-full); background: var(--color-surface-sunken); }
+.impl-switch button {
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: .83rem;
+  padding: .52rem .85rem;
+  border: none;
+  border-radius: inherit;
+}
+.impl-switch button[aria-pressed=true] { background: var(--color-accent); color: var(--color-accent-contrast); box-shadow: var(--shadow-xs); }
+.impl-io, .impl-body { display: grid; gap: 1rem; margin-top: 1.15rem; }
+.impl-io { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.impl-body { grid-template-columns: minmax(260px, 23%) minmax(0,1fr); align-items: start; }
+.impl-io > div, .impl-body > * {
+  padding: 1.1rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+.impl-io > div { display: flex; flex-direction: column; }
+.impl-io .impl-tools { margin-top: auto; }
+.impl-upload { position: relative; overflow: hidden; }
+.impl-upload input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.impl-upload:focus-within { box-shadow: var(--focus-ring); }
+.impl-upload:has(:disabled) { opacity: .5; }
+.implement [role=alert], .implement [role=status], .implement .impl-warning {
+  padding: .6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-signal-soft);
+  color: var(--color-signal-text);
+}
+.implement [role=alert] { background: var(--color-danger-soft); color: var(--color-danger); }
+.implement .impl-warning { background: var(--color-warning-soft); color: var(--color-text); }
+.impl-body nav { display: grid; max-height: 46vh; overflow-y: auto; margin: 1rem 0; gap: .2rem; }
+.impl-body nav button {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  justify-content: space-between;
+  text-align: left;
+  padding: .68rem .45rem;
+  font: .77rem var(--font-mono);
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+.impl-body nav button:hover { border-color: var(--color-border-strong); }
+.impl-body nav button[aria-pressed=true] { background: var(--color-accent-soft); color: var(--color-accent-text); }
+.impl-detail { padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.impl-axes { margin: .8rem 0; font: .78rem var(--font-mono); }
+.impl-axes b { background: var(--color-accent-soft); color: var(--color-accent-text); padding: .35rem .5rem; border-radius: var(--radius-sm); }
+.impl-axes b:first-of-type { background: var(--color-surface-sunken); color: inherit; }
+.impl-code {
+  position: relative;
+  margin: 1rem 0 0;
+  background: #10172a;
+  color: #e0e5f5;
+  font: .8rem/1.75 var(--font-mono);
+  overflow: auto;
+  height: clamp(340px,64vh,850px);
+  border-radius: var(--radius-md);
+  padding: 1rem 0;
+  tab-size: 4;
+}
+.impl-code code { display: block; width: max-content; min-width: 100%; font: inherit; }
+.impl-line { display: block; padding-right: 1.25rem; white-space: pre; }
+.impl-line::before { content: attr(data-line); display: inline-block; text-align: right; width: 3.3rem; padding-right: 1rem; color: #98a5bf; user-select: none; }
+.impl-line.selected { background: #233358; box-shadow: inset 3px 0 #8eafff; }
+.impl-code .hljs-comment { color: #a7b9d9; font-style: italic; }
+.impl-code :is(.hljs-keyword,.hljs-literal) { color: #d7aeff; }
+.impl-code :is(.hljs-title,.hljs-built_in) { color: #88cbff; }
+.impl-code .hljs-number { color: #ffc68f; }
+.impl-code .hljs-string { color: #84e3c8; }
+@media(max-width: 910px) {
+  .impl-io, .impl-body { grid-template-columns: minmax(0,1fr); }
+  .impl-body nav { max-height: 11rem; }
+  .impl-io > div, .impl-body > * { padding: .8rem; }
+}

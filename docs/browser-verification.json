@@ -1,0 +1,290 @@
+{
+  "checks": [
+    {
+      "name": "WebGL backend active for parity run",
+      "ok": true,
+      "detail": "{\"backend\":\"webgl\",\"requested\":\"webgl\",\"fellBack\":false,\"webglRegistered\":true}"
+    },
+    {
+      "name": "WebGL vs CPU eval forward parity (all layers + output)",
+      "ok": true,
+      "detail": "max |Δ| = 4.77e-7 across 8 snapshots"
+    },
+    {
+      "name": "WebGL vs CPU train-mode parity (BN + seeded dropout)",
+      "ok": true,
+      "detail": "fwd Δ=2.38e-7, loss Δ=2.38e-7"
+    },
+    {
+      "name": "WebGL vs CPU gradient parity (lossAndGradients)",
+      "ok": true,
+      "detail": "grad Δ=2.98e-7"
+    },
+    {
+      "name": "Runtime dispose releases every tensor",
+      "ok": true,
+      "detail": "baseline 6 → after 6"
+    },
+    {
+      "name": "WebGL (software) training step beats CPU after warm-up",
+      "ok": true,
+      "detail": "renderer=\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\" · train b32 WebGL 559.7 ms vs CPU 11151.3 ms · forward b1 199.2 ms"
+    },
+    {
+      "name": "Default preset renders 10 layer cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Status bar reports a valid architecture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Parameter chip shows 11,642 params",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Backend chip reports WebGL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Real forward pass output is present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Feature-map thumbnails are painted from real snapshots",
+      "ok": true,
+      "detail": "30/30 canvases painted"
+    },
+    {
+      "name": "Editing a kernel marks it manual",
+      "ok": true,
+      "detail": "origin=manual"
+    },
+    {
+      "name": "Kernel edit re-runs the network and changes real output",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Layer card reflects manual weight provenance",
+      "ok": true,
+      "detail": "badge=manual"
+    },
+    {
+      "name": "Reinitialize kernel restores seeded values and output",
+      "ok": true,
+      "detail": "origin=seeded"
+    },
+    {
+      "name": "Invalid architecture (Dense after Input) surfaces an error banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invalid architecture pauses execution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Removing the invalid layer restores execution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Palette adds a layer after the selection and selects it",
+      "ok": true,
+      "detail": "Input | Conv2D 1 | ReLU 1 | Dropout 1 | Max Pool 2D 1 | Conv2D 2"
+    },
+    {
+      "name": "Duplicate inserts a copy right after the layer",
+      "ok": true,
+      "detail": "Input | Conv2D 1 | ReLU 1 | Dropout 1 | Dropout 1 copy | Max Pool 2D 1"
+    },
+    {
+      "name": "Deleting both dropout layers restores the starter stack",
+      "ok": true,
+      "detail": "Input | Conv2D 1 | ReLU 1 | Max Pool 2D 1 | Conv2D 2 | ReLU 2 | Max Pool 2D 2 | Flatten 1 | Dense 1 | Softmax 1"
+    },
+    {
+      "name": "Keyboard drag reorders layers (Conv2D 1 moves below ReLU 1)",
+      "ok": true,
+      "detail": "Input | ReLU 1 | Conv2D 1 | Max Pool 2D 1 | Conv2D 2"
+    },
+    {
+      "name": "Reordered stack still executes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Move up restores the original order",
+      "ok": true,
+      "detail": "Input | Conv2D 1 | ReLU 1 | Max Pool 2D 1 | Conv2D 2"
+    },
+    {
+      "name": "Stack restored to Starter CNN order before input tests",
+      "ok": true,
+      "detail": "Input | Conv2D 1 | ReLU 1 | Max Pool 2D 1 | Conv2D 2 | ReLU 2 | Max Pool 2D 2 | Flatten 1 | Dense 1 | Softmax 1"
+    },
+    {
+      "name": "Switching the built-in sample changes real output",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Input panel shows the selected sample",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Uploaded image becomes the active input source",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Upload keeps real execution running",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tensor geometry follows real dimensions (32×24 input → 32:24 tiles)",
+      "ok": true,
+      "detail": "{\"w\":24,\"h\":32,\"shape\":\"32×24×8\"}"
+    },
+    {
+      "name": "Grayscale input rebuilds the network (params 11,642 → 11,498)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grayscale input panel shows 1 channel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Grayscale stack still executes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Switching back to RGB restores 11,642 params",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LeNet-5 preset loads with 61,706 params",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Digit MLP preset loads with 50,890 params",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Edge Lab preset renders spatial output maps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Returning to Starter CNN restores the default stack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Export downloads a schema-valid architecture file (architecture only)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Import restores the exported architecture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Invalid import shows an error and keeps the architecture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Theme toggle switches to dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Leaving the workspace disposes its runtime tensors",
+      "ok": true,
+      "detail": "live tensors after unmount: 0"
+    },
+    {
+      "name": "?backend=cpu selects the CPU backend",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile layout has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "WebGL-disabled browser falls back to CPU and says so",
+      "ok": true,
+      "detail": "chip=\"CPU fallback\""
+    },
+    {
+      "name": "No browser console errors during interaction run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "parity": {
+    "forward": {
+      "maxAbsDiff": 4.76837158203125e-7,
+      "layers": 8,
+      "cpuBackend": "cpu"
+    },
+    "train": {
+      "forwardMaxAbsDiff": 2.384185791015625e-7,
+      "lossDiff": 2.384185791015625e-7,
+      "lossWebgl": 1.7756547927856445,
+      "accuracyEqual": true,
+      "gradMaxAbsDiff": 2.980232238769531e-7
+    }
+  },
+  "performance": {
+    "webgl": {
+      "forward1": 199.175,
+      "forwardCapture": 1467.925,
+      "forward32": 1269.3100000023842,
+      "trainStep": 559.6600000023842
+    },
+    "cpu": {
+      "forward1": 39.460000002384184,
+      "forwardCapture": 67.23999999761581,
+      "forward32": 1509.9000000158946,
+      "trainStep": 11151.300000011921
+    }
+  },
+  "memory": {
+    "disposeReturnedToBaseline": true,
+    "baseline": 6,
+    "afterDispose": 6,
+    "afterWorkspaceUnmount": 0
+  },
+  "screenshots": [
+    "architect-desktop-light.png",
+    "architect-desktop-kernels.png",
+    "architect-desktop-dark.png",
+    "landing-desktop.png",
+    "architect-mobile-light.png",
+    "architect-mobile-light-full.png",
+    "architect-cpu-fallback.png"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "failures": 0,
+  "timestamp": "2026-12-27T06:31:20.810Z"
+}

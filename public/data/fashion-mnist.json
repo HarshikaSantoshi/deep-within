@@ -1,0 +1,39 @@
+{
+  "id": "fashion-mnist",
+  "title": "Fashion-MNIST",
+  "version": "1",
+  "description": "Balanced subset in official source order. Official test pool kept separate.",
+  "source": {
+    "name": "Fashion-MNIST",
+    "url": "https://github.com/zalandoresearch/fashion-mnist",
+    "citation": "Xiao, Rasul and Vollgraf, Fashion-MNIST (2017), Zalando Research."
+  },
+  "license": "See original distribution for terms.",
+  "imageShape": [
+    28,
+    28,
+    1
+  ],
+  "numClasses": 10,
+  "counts": {
+    "train": 5000,
+    "val": 1000,
+    "test": 1000
+  },
+  "splitSeed": 4217,
+  "createdAt": "2026-12-27T12:25:22.516Z",
+  "files": [
+    {
+      "path": "fashion-mnist.bin",
+      "role": "images",
+      "bytes": 3086610,
+      "sha256": "3b1853ebfc0dd53ee75d6b9ff65e8759d283c48021afa9dd29dce29b0a77dd73"
+    },
+    {
+      "path": "fashion-mnist.labels.json",
+      "role": "labels",
+      "bytes": 14001,
+      "sha256": "6f3d63e2940fa01bfae9b68cb4b320934d90035e94df9ace52c49e549d06436e"
+    }
+  ]
+}
